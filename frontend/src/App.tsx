@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import Kanban from "./pages/Kanban";
 import Login from "./pages/Login";
 import Reports from "./pages/Reports";
+import Team from "./pages/Team";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/briefings" element={<Briefings />} />
         <Route path="/briefings/:id" element={<BriefingDetail />} />
         <Route path="/clientes" element={<Clients />} />
+        <Route path="/equipe" element={<Team />} />
         <Route path="/relatorios" element={<Reports />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

@@ -18,6 +18,7 @@ seguindo a identidade visual da marca: intensidade, estratégia, execução e ve
 - **Briefing Estratégico** — registre o contexto do cliente.
 - **Geração de tarefas com IA** — a API da Claude transforma o briefing em um
   plano de execução, separado por área (Tráfego Pago, Criativo, Copy, etc.).
+- **Equipe** (admin) — cadastre funcionários para assumir as tarefas.
 - **Relatórios** — visão de performance operacional.
 - **Clientes** — a carteira da agência.
 
@@ -66,9 +67,15 @@ Acesse **http://localhost:5173**.
 
 ### 3. Acesso demo
 
-| E-mail                            | Senha          |
-| --------------------------------- | -------------- |
-| `pedro@agenciabrandcast.com.br`   | `brandcast123` |
+| E-mail                            | Senha          | Papel |
+| --------------------------------- | -------------- | ----- |
+| `pedro@agenciabrandcast.com.br`   | `brandcast123` | Admin |
+| `marina@agenciabrandcast.com.br`  | `brandcast123` | Time  |
+| `rafa@agenciabrandcast.com.br`    | `brandcast123` | Time  |
+| `bia@agenciabrandcast.com.br`     | `brandcast123` | Time  |
+
+> O admin (Pedro) vê o menu **Equipe** e pode cadastrar novos funcionários para
+> assumirem tarefas. Os demais acessos só veem o operacional.
 
 ---
 

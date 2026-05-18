@@ -22,6 +22,7 @@ export interface User {
   email: string;
   role: string;
   accent: string;
+  is_admin: boolean;
 }
 
 export interface Client {

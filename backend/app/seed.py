@@ -21,6 +21,7 @@ def seed() -> None:
                 password_hash=hash_password("brandcast123"),
                 role="Head de Operações",
                 accent="#8B5CF6",
+                is_admin=True,
             ),
             User(
                 name="Marina Tráfego",

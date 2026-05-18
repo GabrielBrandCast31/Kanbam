@@ -2,16 +2,26 @@ import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { Avatar } from "./ui";
 
-const NAV = [
+interface NavItem {
+  to: string;
+  icon: string;
+  label: string;
+  end?: boolean;
+  adminOnly?: boolean;
+}
+
+const NAV: NavItem[] = [
   { to: "/", icon: "◆", label: "Dashboard", end: true },
   { to: "/kanban", icon: "▦", label: "Kanban" },
   { to: "/briefings", icon: "✦", label: "Briefing Estratégico" },
   { to: "/clientes", icon: "❖", label: "Clientes" },
+  { to: "/equipe", icon: "👥", label: "Equipe", adminOnly: true },
   { to: "/relatorios", icon: "▤", label: "Relatórios" },
 ];
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const items = NAV.filter((item) => !item.adminOnly || user?.is_admin);
 
   return (
     <div className="bc-shell">
@@ -26,7 +36,7 @@ export default function Layout() {
 
         <nav className="bc-nav">
           <div className="bc-nav__label">Operação</div>
-          {NAV.map((item) => (
+          {items.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import inspect, text
 
 from .config import settings
 from .database import Base, engine
@@ -13,9 +14,27 @@ from .routers import auth, briefings, clients, reports, tasks, users
 from .seed import seed
 
 
+def _light_migrate() -> None:
+    """Migração leve: adiciona colunas novas se o banco já existia antes."""
+    inspector = inspect(engine)
+    if "users" not in inspector.get_table_names():
+        return
+    user_cols = {c["name"] for c in inspector.get_columns("users")}
+    if "is_admin" not in user_cols:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE users ADD COLUMN is_admin BOOLEAN DEFAULT 0"))
+            conn.execute(
+                text(
+                    "UPDATE users SET is_admin = 1 "
+                    "WHERE email = 'pedro@agenciabrandcast.com.br'"
+                )
+            )
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
+    _light_migrate()
     seed()
     yield
 

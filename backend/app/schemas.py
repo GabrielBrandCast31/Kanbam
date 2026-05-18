@@ -11,7 +11,7 @@ TaskArea = Literal[
 ]
 
 
-# ----- Auth / Users -----
+
 class LoginInput(BaseModel):
     email: EmailStr
     password: str
@@ -29,6 +29,25 @@ class UserOut(BaseModel):
     email: str
     role: str
     accent: str
+    is_admin: bool = False
+
+
+class UserCreate(BaseModel):
+    name: str
+    email: EmailStr
+    password: str = Field(min_length=6)
+    role: str = "Time Brandcast"
+    accent: str = "#8B5CF6"
+    is_admin: bool = False
+
+
+class UserUpdate(BaseModel):
+    name: str | None = None
+    email: EmailStr | None = None
+    password: str | None = Field(default=None, min_length=6)
+    role: str | None = None
+    accent: str | None = None
+    is_admin: bool | None = None
 
 
 class LoginResponse(BaseModel):
